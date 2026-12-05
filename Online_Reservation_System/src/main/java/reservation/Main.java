@@ -2,10 +2,15 @@ package reservation;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
+import java.io.IOException;
+import java.sql.SQLException;
 import java.util.Scanner;
 
 public class Main {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws SQLException, IOException {
+        Database.initialize();
+        System.out.println("Database is ready.");
+
         try (Scanner scanner = new Scanner(System.in)) {
             System.out.println("Online Reservation System - input practice");
 
